@@ -25,7 +25,12 @@ defineModule(sim, list(
                   "SpaDES.core (>= 2.1.4)", "SpaDES.tools (>= 1.0.2)",
                   "PredictiveEcology/LandR@development (>= 1.2.0.9064)",
                   "PredictiveEcology/pemisc@development"),
+  spatialExtent = "CAN", # its data (NFI, NFDB, NTEMS, Canadian ecoregions) cover Canada only
   parameters = bindrows(
+    defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA,
+                      "This module's processes do not reach beyond the area results are wanted for. Read by ",
+                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module, ",
+                      "users cannot change it."),
     #defineParameter("paramName", "paramClass", value, min, max, "parameter description"),
     defineParameter("coverThresh", "integer", 10L, NA, NA,
                     desc = paste("The minimum % cover a species needs to have (per pixel) in the study",
