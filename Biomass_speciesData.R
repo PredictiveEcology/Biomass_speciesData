@@ -28,8 +28,8 @@ defineModule(sim, list(
   parameters = bindrows(
     defineParameter(".studyAreaExpectsBuffer", "numeric", 0, 0, NA,
                       "This module's processes do not reach beyond the area results are wanted for. Read by ",
-                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module, ",
-                      "users cannot change it."),
+                      "SpaDES.core::simInit() to buffer studyAreaReporting into studyArea; set by the module; ",
+                      "a user may change it."),
     #defineParameter("paramName", "paramClass", value, min, max, "parameter description"),
     defineParameter("coverThresh", "integer", 10L, NA, NA,
                     desc = paste("The minimum % cover a species needs to have (per pixel) in the study",
